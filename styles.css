@@ -1,0 +1,518 @@
+/* Modal styles for AI Explainer */
+#ai-explainer-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.ai-explainer-modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ai-explainer-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-explainer-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.ai-explainer-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ai-explainer-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.ai-explainer-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ai-explainer-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.ai-explainer-loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.ai-explainer-spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: ai-explainer-spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes ai-explainer-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ai-explainer-loading p {
+  color: #666;
+  font-size: 14px;
+}
+
+.ai-explainer-result {
+  display: block;
+}
+
+/* Wrapper for each explanation (main and nested) */
+.ai-explainer-explanation-wrapper {
+  display: block;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  clear: both;
+}
+
+/* Add separator line between explanation sections */
+.ai-explainer-explanation-wrapper:not(:last-child) {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ai-explainer-selected-text {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #667eea;
+  display: block;
+}
+
+.ai-explainer-selected-text strong {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.ai-explainer-explanation {
+  line-height: 1.8;
+  color: #2c3e50;
+  font-size: 15px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* Typography for formatted content */
+.ai-explainer-explanation h1,
+.ai-explainer-explanation h2,
+.ai-explainer-explanation h3,
+.ai-explainer-explanation h4 {
+  color: #1a1a1a;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ai-explainer-explanation h1 {
+  font-size: 24px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 8px;
+}
+
+.ai-explainer-explanation h2 {
+  font-size: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 6px;
+}
+
+.ai-explainer-explanation h3 {
+  font-size: 18px;
+  color: #667eea;
+}
+
+.ai-explainer-explanation h4 {
+  font-size: 16px;
+}
+
+.ai-explainer-explanation p {
+  margin: 0 0 16px 0;
+  line-height: 1.8;
+}
+
+.ai-explainer-explanation ul,
+.ai-explainer-explanation ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.ai-explainer-explanation li {
+  margin: 8px 0;
+  line-height: 1.7;
+}
+
+.ai-explainer-explanation ul li {
+  list-style-type: disc;
+}
+
+.ai-explainer-explanation ol li {
+  list-style-type: decimal;
+}
+
+.ai-explainer-explanation code {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #e83e8c;
+  border: 1px solid #e0e0e0;
+}
+
+.ai-explainer-explanation pre {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.ai-explainer-explanation pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-explainer-explanation blockquote {
+  border-left: 4px solid #667eea;
+  background: #f8f9ff;
+  padding: 12px 16px;
+  margin: 16px 0;
+  color: #555;
+  font-style: italic;
+}
+
+.ai-explainer-explanation a {
+  color: #667eea;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.ai-explainer-explanation a:hover {
+  border-bottom-color: #667eea;
+}
+
+.ai-explainer-explanation strong {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.ai-explainer-explanation em {
+  font-style: italic;
+  color: #555;
+}
+
+.ai-explainer-explanation hr {
+  border: none;
+  border-top: 2px solid #e0e0e0;
+  margin: 24px 0;
+}
+
+.ai-explainer-explanation br {
+  margin-bottom: 8px;
+}
+
+.ai-explainer-error {
+  background: #fee;
+  color: #c33;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #c33;
+}
+
+.ai-explainer-tip {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #2e7d32;
+  border-left: 4px solid #4caf50;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.ai-explainer-tip strong {
+  color: #1b5e20;
+}
+
+.ai-explainer-tip code {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #1b5e20;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+/* Nested explanation styles */
+.ai-explainer-nested-container {
+  margin: 32px 0;
+  border-left: 3px solid #b39ddb;
+  padding-left: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  transition: all 0.3s ease;
+  display: block;
+  clear: both;
+}
+
+/* Add extra spacing between nested containers */
+.ai-explainer-nested-container + .ai-explainer-nested-container {
+  margin-top: 40px;
+}
+
+.ai-explainer-nested-toggle {
+  cursor: pointer;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  user-select: none;
+  border: 1px solid rgba(123, 31, 162, 0.2);
+}
+
+.ai-explainer-nested-toggle:hover {
+  background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+  transform: translateX(2px);
+}
+
+.ai-explainer-nested-toggle .toggle-icon {
+  font-size: 12px;
+  color: #7b1fa2;
+  transition: transform 0.2s ease;
+  display: inline-block;
+  width: 16px;
+}
+
+.ai-explainer-nested-toggle .toggle-text {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a148c;
+}
+
+.ai-explainer-nested-toggle .toggle-loading {
+  font-size: 12px;
+  color: #7b1fa2;
+  font-style: italic;
+}
+
+.ai-explainer-nested-content {
+  padding: 12px 0;
+  animation: slideDown 0.3s ease;
+  display: block;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+.nested-explanation {
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  display: block;
+  clear: both;
+}
+
+.nested-explanation .ai-explainer-selected-text {
+  background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+  border-left-color: #5c6bc0;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+
+.nested-explanation .ai-explainer-explanation {
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.depth-1 {
+  font-size: 14px;
+}
+
+.depth-2 {
+  font-size: 13px;
+}
+
+.depth-3 {
+  font-size: 12px;
+}
+
+/* Hover effect for selectable text */
+.ai-explainer-explanation[data-selectable="true"] {
+  cursor: text;
+  position: relative;
+}
+
+.ai-explainer-explanation[data-selectable="true"]::selection {
+  background: rgba(102, 126, 234, 0.3);
+}
+
+/* Visual indicator when Ctrl/Cmd is held */
+.ai-explainer-explanation[data-selectable="true"]:active {
+  user-select: text;
+}
+
+/* Dive Deeper button */
+.ai-explainer-dive-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: fadeInUp 0.2s ease;
+}
+
+.ai-explainer-dive-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+  background: linear-gradient(135deg, #5568d3 0%, #653a8e 100%);
+}
+
+.ai-explainer-dive-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cache indicator badge */
+.cache-indicator {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 8px;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  border-radius: 12px;
+  margin-left: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+  box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+/* Highlighted text on page that has cached explanations */
+.ai-explainer-highlighted {
+  background: linear-gradient(120deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-bottom: 2px dotted #667eea;
+  cursor: help;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.ai-explainer-highlighted:hover {
+  background: linear-gradient(120deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+  border-bottom-style: solid;
+}
+
+.ai-explainer-highlighted::after {
+  content: '💾';
+  position: absolute;
+  right: -18px;
+  top: -2px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Ensure modal content is readable on all sites */
+#ai-explainer-modal * {
+  box-sizing: border-box;
+  line-height: normal;
+}
+
+#ai-explainer-modal p {
+  margin: 0 0 12px 0;
+}
+
+#ai-explainer-modal h1,
+#ai-explainer-modal h2,
+#ai-explainer-modal h3,
+#ai-explainer-modal h4 {
+  margin: 16px 0 8px 0;
+}

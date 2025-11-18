@@ -1,0 +1,48 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tool configuration
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# Extension packaging
+*.zip
+*.crx
+*.pem
+
+# Logs
+*.log
+
+# Node modules
+node_modules/
+package-lock.json
+
+# Source assets
+new-icon.png
+
+# Development documentation
+CACHING.md
+DIVE-DEEPER-BUTTON.md
+EXAMPLE-OUTPUT.md
+FEATURES-SUMMARY.md
+FORMATTING.md
+INSTALL.md
+NESTED-EXAMPLE.md
+NESTED-EXPLANATIONS.md
+QUICK-START.md
+TROUBLESHOOTING.md
+AI-explainer-chrome-extension-TROUBLESHOOTING.md
+
+# Utility files
+create-icons.html
+
+# Portfolio files
+TECHNICAL-OVERVIEW.md
+architecture.html
+AI-explainer-chrome-extension-architecture.html
